@@ -71,7 +71,10 @@ def run():
     if labels - vocabulary or vocabulary - labels != existing:
         errors.append(f'label manifest mismatch: missing={labels-vocabulary}; remainder={vocabulary-labels}')
     for kind in ['has', 'count', 'duplicates', 'state', 'value', 'sameValue', 'ref', 'all', 'any', 'not']:
-        if coverage.get(kind, set()) != {True, False}: errors.append(f'condition coverage {kind}: {coverage.get(kind, set())}')
+        observed = coverage.get(kind, set())
+        print(f'condition {kind}: true={True in observed} false={False in observed}')
+        if observed != {True, False}: errors.append(f'condition coverage {kind}: {observed}')
+    print(f"condition always: true={True in coverage.get('always', set())}")
     if True not in coverage.get('always', set()): errors.append('condition coverage always missing')
     if not transition_paths: errors.append('no transition fixtures')
     print(f'D1: {len(classification)} classifications; D1t: {len(transition_paths)} transitions; D2: {len(classification)*3} evaluator results; D5: {len(labels)} labels')

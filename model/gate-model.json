@@ -9,7 +9,7 @@
     "description": "Machine-readable description of the gate lifecycle (ADR-010 G1-G8). Prepared, not normative. Until the cutover decision (Epic-008 L1), ADR-010 is the authoritative source.",
     "source": {
       "adr": "ADR-010 gate lifecycle (wdeix docs/adr/adr-010-gate-lifecycle.md)",
-      "wdeixCommit": "c22a1b1f96d5ca26c80742f7b78b9084cff47029",
+      "wdeixCommit": "f7121c3ed8d124ec405b67de427bfba7fbce3b69",
       "agentLoopCommit": "75c7cf454e65cf1bbf78012dfe41a7531ce1a3b9",
       "evaluator": "agent-loop plans/e6-4/gate-contract.lib.sh (gate_mode_classify, gate_contract_check, gate_claim_pool)",
       "legacyStatusSource": "agent-loop plans/loop-012s/label-invariant.lib.sh role_for_status"
