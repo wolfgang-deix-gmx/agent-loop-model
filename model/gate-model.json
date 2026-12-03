@@ -50,7 +50,7 @@
       },
       {
         "id": "hold", "prefix": "needs:", "members": ["needs:operator", "needs:upstream", "needs:replanning"],
-        "unknownMembers": { "effect": "consumer-guard", "code": "unknown-hold", "note": "Classification ignores unknown needs:* labels except for duplicate detection (evaluator-compatible diagnosis). The actionGuard result blocks every consumer action while one is present (fail-closed, Epic-008 L4/L6)." },
+        "unknownMembers": { "effect": "consumer-guard", "code": "unknown-hold", "note": "Classification ignores unknown needs:* labels except for duplicate detection (evaluator-compatible diagnosis). The actionGuard blocks a new gate claim and modeled label transitions when checked against a snapshot containing an unknown hold; it does not require continuous polling or automatically interrupt running work (Epic-008 L4/L6)." },
         "adr": "ADR-010 G6, G8"
       },
       {
@@ -357,7 +357,7 @@
     {
       "name": "actionGuard",
       "adr": "ADR-010 G6, G8",
-      "description": "Consumer safety check, independent of the three classification results and without evaluator counterpart. A consumer offers no write and no claim unless actionGuard.outcome is ok. An unknown needs:* label may be a hold this model version does not know; it is treated as blocking (fail-closed, Epic-008 L4/L6).",
+      "description": "Consumer safety check, independent of the three classification results and without evaluator counterpart. A consumer grants no new gate claim and offers no modeled label transition unless actionGuard.outcome is ok at the respective check. An unknown needs:* label may be a hold this model version does not know; it is treated as blocking at those checks (fail-closed, Epic-008 L4/L6).",
       "rows": [
         { "id": "G-unknown-hold", "when": { "count": { "select": { "family": "hold", "members": "unknown" }, "op": "gt", "value": 0 } },
           "result": { "fail": { "class": "consumer-guard", "reason": "unknown-hold", "handoff": "comment-only" } }, "adr": "ADR-010 G6, G8" },

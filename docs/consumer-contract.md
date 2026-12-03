@@ -23,14 +23,24 @@ Rules for any consumer of this model, for example a control panel.
   promise that old consumers can handle new combinations.
 - Input labels outside all families are foreign and ignored; unknown members of
   a family are classified by the tables, not guessed.
-- **Action guard (mandatory).** Evaluate the derivation `actionGuard` before any
-  action. While it is not `ok`, offer no write and no claim, whatever the other
-  results say. It fails (`consumer-guard` / `unknown-hold`) for every unknown
+- **Action guard (mandatory).** Evaluate the derivation `actionGuard` against a
+  current label read before granting a new gate claim and when checking a
+  modeled label transition. While it is not `ok`, grant no new gate claim and
+  offer no modeled transition, whatever the other results say. It fails
+  (`consumer-guard` / `unknown-hold`) for every unknown
   `needs:*` label: such a label may be a hold added in a later model version.
   Classification keeps ignoring unknown holds for diagnosis, compatible with the
   agent-loop evaluator, so a `draft` or `dev` pool can appear beside a blocked
   guard (fixtures `unknown-hold-ignored`, `unknown-hold-blocks-dev-pool`).
   `transitions.globalPrecheck` encodes the same rule for every transition.
+- This contract does not require continuous polling or automatic interruption
+  of an already running work step solely because an unknown hold appeared
+  after its claim. The guard is checked again for a new claim and on a modeled
+  label transition: completed work is retained even if its transition is
+  refused. A read is a snapshot, not an atomic guarantee against later label
+  changes. Separate claim release and diagnosis are not modeled label
+  transitions; this wording grants no general bypass of the write path or its
+  other preconditions. Known holds keep their existing rules.
 
 ## 3. Legacy issues are read-only
 

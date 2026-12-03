@@ -112,8 +112,17 @@ leases, the main architect's identity and the quorum are external
 `actionGuard` is a fourth result, independent of the other three and without
 evaluator counterpart. It fails with `consumer-guard` / `unknown-hold` (handoff
 `comment-only`) as soon as any unknown `needs:*` label is present, otherwise it
-is `ok` (`guard: pass`). A consumer offers no write and no claim unless it is
-`ok`; every transition requires it through `transitions.globalPrecheck`.
+is `ok` (`guard: pass`). A consumer grants no new gate claim and offers no
+modeled label transition unless it is `ok`; every modeled transition requires
+it through `transitions.globalPrecheck`.
+
+Evaluate at a new claim and again when a modeled label transition is checked.
+This does not require continuous polling or automatic interruption of a work
+step because an unknown hold was added after the claim. A refused transition
+does not discard completed work. Each read is only a snapshot, not an atomic
+guarantee against subsequent changes. Claim release and diagnosis are separate
+from modeled label transitions; this does not authorize bypassing other write
+preconditions. Known holds retain their existing rules.
 
 ## Result format and serialization
 
