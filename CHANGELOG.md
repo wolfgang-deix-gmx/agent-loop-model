@@ -7,11 +7,6 @@ follows [docs/versioning.md](docs/versioning.md).
 
 - Conformance preparation; publication requires a separate tagged release.
 - Accepted L8 exception 9/10 for stricter write-path handling, tracked at wdeix#194.
-
-## Unreleased
-
-Working state `1.0.0-draft`, not normative.
-
 - Model file with vocabulary, legacy status list, output codes, cardinality,
   gate chains, decision tables (mode, contract, role projection, claim pool),
   claim pools, external preconditions and transitions.
