@@ -1,12 +1,12 @@
 # Changelog
 
+All notable changes to the model are recorded here from `1.0.0` on. Versioning
+follows [docs/versioning.md](docs/versioning.md).
+
 ## 1.0.0 (prepared)
 
 - Conformance preparation; publication requires a separate tagged release.
 - Accepted L8 exception 9/10 for stricter write-path handling, tracked at wdeix#194.
-
-All notable changes to the model are recorded here from `1.0.0` on. Versioning
-follows [docs/versioning.md](docs/versioning.md).
 
 ## Unreleased
 

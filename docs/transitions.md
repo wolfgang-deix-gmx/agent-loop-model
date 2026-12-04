@@ -83,7 +83,7 @@ Where ADR-010 does not name an actor, the model records the operator decision
 in the relevant transition note.
 
 Where the agent-loop write path is stricter than ADR-010, the model follows
-ADR-010 and names the difference in `note` as a requested L8 exception: the write path
+ADR-010 and names the difference in `note` as an accepted L8 exception (wdeix#194): the write path
 lets only the operator remove `gate:promoted` and `gate:activated` (also inside
 a withdrawal cascade), and it sets maturity and exec only together with
 advancing to `drafted` and `specified` respectively, refusing later changes.
