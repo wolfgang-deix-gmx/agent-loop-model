@@ -8,9 +8,9 @@ against.
 
 | Source | Revision |
 |---|---|
-| ADR-010 gate lifecycle (`docs/adr/adr-010-gate-lifecycle.md` in the coordination repository) | `c22a1b1f96d5ca26c80742f7b78b9084cff47029` |
-| Agent-loop read-only evaluator (`plans/e6-4/gate-contract.lib.sh`: `gate_mode_classify`, `gate_contract_check`, `gate_claim_pool`) | `75c7cf454e65cf1bbf78012dfe41a7531ce1a3b9` |
-| Agent-loop legacy status list (`plans/loop-012s/label-invariant.lib.sh`: `role_for_status`) | `75c7cf454e65cf1bbf78012dfe41a7531ce1a3b9` |
+| ADR-010 gate lifecycle (`docs/adr/adr-010-gate-lifecycle.md` in the coordination repository) | `2c2fd675e43bece1c18451d86c8bafdf185c94c6` |
+| Agent-loop read-only evaluator (`plans/e6-4/gate-contract.lib.sh`: `gate_mode_classify`, `gate_contract_check`, `gate_claim_pool`) | `26cd3c932870b0faf3ae2c85d447a74b9667c384` |
+| Agent-loop legacy status list (`plans/loop-012s/label-invariant.lib.sh`: `role_for_status`) | `26cd3c932870b0faf3ae2c85d447a74b9667c384` |
 
 Class and reason codes are taken from the evaluator output. Where ADR-010 and
 the evaluator differ, ADR-010 governs. A change of any source before a release
