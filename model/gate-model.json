@@ -529,7 +529,7 @@
         "staticPrecheck": { "all": [ { "ref": "gate-ok-open" }, { "value": { "of": "topGate", "in": ["specified", "activated", "promoted", "implemented", "accepted"] } } ] },
         "externalPreconditions": ["main-architect-identity", "affected-claims-halted-first", "no-concurrent-change"],
         "postWrite": ["role-projection", "readback"],
-        "note": "Gates are withdrawn top-down before the body changes; a new spec/review round starts, and promotion or activation is again an operator gate. The existing PR stays the working state of the same delivery unit. Known implementation difference: the write path refuses a cascade across an operator gate; L8 exception requested.",
+        "note": "Gates are withdrawn top-down before the body changes; a new spec/review round starts, and promotion or activation is again an operator gate. The existing PR stays the working state of the same delivery unit. Known implementation difference: the write path refuses a cascade across an operator gate; L8 exception accepted (wdeix#194).",
         "adr": "ADR-010 G2, G6, G8"
       },
       {
@@ -548,7 +548,7 @@
         "staticPrecheck": { "all": [ { "ref": "gate-ok-open" }, { "value": { "of": "topGate", "in": ["created", "drafted"] } } ] },
         "externalPreconditions": ["main-architect-identity", "no-concurrent-change"],
         "postWrite": ["readback"],
-        "note": "A maturity change is a spec change: it voids the current review round; specified and dependent gates are withdrawn first (withdraw-specified). Replacing the label takes two non-atomic writes; from drafted on, the intermediate state is cardinality-invalid until readback. Known implementation difference: the write path sets maturity only when advancing to drafted and refuses later changes; L8 exception requested.",
+        "note": "A maturity change is a spec change: it voids the current review round; specified and dependent gates are withdrawn first (withdraw-specified). Replacing the label takes two non-atomic writes; from drafted on, the intermediate state is cardinality-invalid until readback. Known implementation difference: the write path sets maturity only when advancing to drafted and refuses later changes; L8 exception accepted (wdeix#194).",
         "adr": "ADR-010 G3, G8"
       },
       {
@@ -557,7 +557,7 @@
         "staticPrecheck": { "all": [ { "ref": "gate-ok-open" }, { "value": { "of": "type", "in": ["task"] } }, { "value": { "of": "topGate", "in": ["created", "drafted", "specified"] } } ] },
         "externalPreconditions": ["no-concurrent-change"],
         "postWrite": ["readback"],
-        "note": "The architect or operator sets execution before promotion (operator decision). Known implementation difference: the write path sets exec only when advancing to specified and refuses a change without revoke; L8 exception requested.",
+        "note": "The architect or operator sets execution before promotion (operator decision). Known implementation difference: the write path sets exec only when advancing to specified and refuses a change without revoke; L8 exception accepted (wdeix#194).",
         "adr": "ADR-010 G4, G8"
       },
       {
