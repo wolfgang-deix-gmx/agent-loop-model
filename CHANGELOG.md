@@ -3,10 +3,10 @@
 All notable changes to the model are recorded here from `1.0.0` on. Versioning
 follows [docs/versioning.md](docs/versioning.md).
 
-## Unreleased
+## 1.0.0 (prepared)
 
-Working state `1.0.0-draft`, not normative.
-
+- Conformance preparation; publication requires a separate tagged release.
+- Accepted L8 exception 9/10 for stricter write-path handling, tracked at wdeix#194.
 - Model file with vocabulary, legacy status list, output codes, cardinality,
   gate chains, decision tables (mode, contract, role projection, claim pool),
   claim pools, external preconditions and transitions.
