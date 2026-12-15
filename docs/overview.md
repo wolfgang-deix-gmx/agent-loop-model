@@ -51,7 +51,11 @@ comes from is listed in [provenance.md](provenance.md).
 
 ## Normative status
 
-The working state is `1.0.0-draft`, `releaseStatus: unreleased`, not normative.
-Prose in `docs/` and rule text in the model explain the tables and are not
-normative themselves. A release becomes normative only through a separate,
-accepted architecture decision that pins it by tag, commit SHA and SHA-256.
+The release pinned by the accepted
+[ADR-011](https://github.com/wolfgang-deix-gmx/wdeix/blob/main/docs/adr/adr-011-gate-model-cutover.md)
+is the normative description of the gate contract. Normativity comes from the
+pinning decision, not the immutable asset's `prepared` / `normative: false`
+metadata. Prose in `docs/` and rule text explain the tables and are not
+normative themselves. The decision changes the description source, not the
+operational lifecycle or implementation. A later release becomes normative only
+through the process defined by the applicable cutover ADR.
