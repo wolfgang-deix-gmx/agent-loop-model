@@ -1,9 +1,13 @@
 # agent-loop-model
 
-> **Version 1.0.0 prepared, not normative.** Published only as tag `v1.0.0` with release asset and checksum — see Releases.
-> Until the cutover decision, ADR-010 (gate lifecycle) remains the authoritative
-> source. Do not pin this branch; pin only an immutable release (see
-> [docs/versioning.md](docs/versioning.md)).
+> **Normative description:** the release pinned by the accepted cutover decision
+> [ADR-011](https://github.com/wolfgang-deix-gmx/wdeix/blob/main/docs/adr/adr-011-gate-model-cutover.md)
+> (in a private repository; access is restricted)
+> describes the gate contract. The immutable release asset retains its original
+> `prepared` and `normative: false` metadata; the ADR establishes its normative
+> status. This is a description cutover, not an operational gate cutover.
+> Do not pin this branch; pin only the release specified by the applicable ADR
+> (see [docs/versioning.md](docs/versioning.md)).
 
 A machine-readable and human-readable description of the **gate lifecycle** used
 by an issue-driven agent loop: modes, labels, gate chains, classification,
