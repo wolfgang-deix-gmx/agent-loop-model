@@ -53,6 +53,7 @@ comes from is listed in [provenance.md](provenance.md).
 
 The release pinned by the accepted
 [ADR-011](https://github.com/wolfgang-deix-gmx/wdeix/blob/main/docs/adr/adr-011-gate-model-cutover.md)
+(in a private repository; access is restricted)
 is the normative description of the gate contract. Normativity comes from the
 pinning decision, not the immutable asset's `prepared` / `normative: false`
 metadata. Prose in `docs/` and rule text explain the tables and are not

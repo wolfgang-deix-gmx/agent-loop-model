@@ -2,6 +2,7 @@
 
 > **Normative description:** the release pinned by the accepted cutover decision
 > [ADR-011](https://github.com/wolfgang-deix-gmx/wdeix/blob/main/docs/adr/adr-011-gate-model-cutover.md)
+> (in a private repository; access is restricted)
 > describes the gate contract. The immutable release asset retains its original
 > `prepared` and `normative: false` metadata; the ADR establishes its normative
 > status. This is a description cutover, not an operational gate cutover.
